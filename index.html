@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ease It – AI Website Builder</title>
+    <meta name="description" content="AI-powered drag and drop website builder with real code export and live deployment.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- SortableJS -->
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    
+    <!-- App Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════ TOOLBAR ═══════════════════ -->
+    <header id="toolbar">
+        <div class="toolbar-left">
+            <div class="logo">
+                <i class="fas fa-layer-group logo-icon"></i>
+                <span class="logo-text">Ease<span class="logo-accent">It</span></span>
+            </div>
+            <div class="toolbar-divider"></div>
+            <button id="btn-undo" class="toolbar-btn" title="Undo (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+            <button id="btn-redo" class="toolbar-btn" title="Redo (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+            <div class="toolbar-divider"></div>
+            <button id="btn-templates" class="toolbar-btn" title="Templates"><i class="fas fa-th-large"></i> Templates</button>
+        </div>
+
+        <div class="toolbar-center">
+            <!-- Prompt Input -->
+            <div id="prompt-bar">
+                <i class="fas fa-magic prompt-icon"></i>
+                <input type="text" id="prompt-input" placeholder="Describe your website… e.g. 'portfolio with navbar hero about contact dark theme'" autocomplete="off">
+                <button id="btn-generate" title="Generate"><i class="fas fa-bolt"></i></button>
+                <button id="btn-voice" title="Voice Command"><i class="fas fa-microphone"></i></button>
+            </div>
+        </div>
+
+        <div class="toolbar-right">
+            <div class="preview-modes">
+                <button class="preview-mode-btn active" data-mode="desktop" title="Desktop"><i class="fas fa-desktop"></i></button>
+                <button class="preview-mode-btn" data-mode="tablet" title="Tablet"><i class="fas fa-tablet-alt"></i></button>
+                <button class="preview-mode-btn" data-mode="mobile" title="Mobile"><i class="fas fa-mobile-alt"></i></button>
+            </div>
+            <div class="toolbar-divider"></div>
+            <button id="btn-theme-toggle" class="toolbar-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+            <button id="btn-preview" class="toolbar-btn primary" title="Preview"><i class="fas fa-eye"></i> Preview</button>
+            <button id="btn-export" class="toolbar-btn success" title="Export Code"><i class="fas fa-download"></i> Export</button>
+            <button id="btn-deploy" class="toolbar-btn deploy" title="Deploy"><i class="fas fa-rocket"></i> Deploy</button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════ MAIN LAYOUT ═══════════════════ -->
+    <main id="app-main">
+        
+        <!-- ──────── LEFT PANEL: COMPONENTS ──────── -->
+        <aside id="panel-left">
+            <div class="panel-header">
+                <h2><i class="fas fa-puzzle-piece"></i> Components</h2>
+                <button id="btn-collapse-left" class="panel-toggle"><i class="fas fa-chevron-left"></i></button>
+            </div>
+
+            <div class="panel-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="component-search" placeholder="Search components…">
+            </div>
+
+            <div class="panel-body" id="component-list">
+                <!-- Basic Components -->
+                <div class="component-category">
+                    <h3 class="category-title"><i class="fas fa-cube"></i> Basic</h3>
+                    <div class="component-grid" id="basic-components">
+                        <div class="component-item" draggable="true" data-type="text"><i class="fas fa-font"></i><span>Text</span></div>
+                        <div class="component-item" draggable="true" data-type="heading"><i class="fas fa-heading"></i><span>Heading</span></div>
+                        <div class="component-item" draggable="true" data-type="button"><i class="fas fa-square"></i><span>Button</span></div>
+                        <div class="component-item" draggable="true" data-type="image"><i class="fas fa-image"></i><span>Image</span></div>
+                        <div class="component-item" draggable="true" data-type="video"><i class="fas fa-video"></i><span>Video</span></div>
+                        <div class="component-item" draggable="true" data-type="section"><i class="fas fa-columns"></i><span>Section</span></div>
+                        <div class="component-item" draggable="true" data-type="navbar"><i class="fas fa-bars"></i><span>Navbar</span></div>
+                        <div class="component-item" draggable="true" data-type="card"><i class="fas fa-id-card"></i><span>Card</span></div>
+                        <div class="component-item" draggable="true" data-type="form"><i class="fas fa-envelope-open-text"></i><span>Form</span></div>
+                        <div class="component-item" draggable="true" data-type="footer"><i class="fas fa-shoe-prints"></i><span>Footer</span></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Components -->
+                <div class="component-category">
+                    <h3 class="category-title"><i class="fas fa-cogs"></i> Dynamic</h3>
+                    <div class="component-grid" id="dynamic-components">
+                        <div class="component-item" draggable="true" data-type="counter"><i class="fas fa-plus-circle"></i><span>Counter</span></div>
+                        <div class="component-item" draggable="true" data-type="modal"><i class="fas fa-window-restore"></i><span>Modal</span></div>
+                        <div class="component-item" draggable="true" data-type="accordion"><i class="fas fa-stream"></i><span>Accordion</span></div>
+                        <div class="component-item" draggable="true" data-type="tabs"><i class="fas fa-folder"></i><span>Tabs</span></div>
+                        <div class="component-item" draggable="true" data-type="carousel"><i class="fas fa-images"></i><span>Carousel</span></div>
+                        <div class="component-item" draggable="true" data-type="map"><i class="fas fa-map-marked-alt"></i><span>Map</span></div>
+                        <div class="component-item" draggable="true" data-type="chart"><i class="fas fa-chart-bar"></i><span>Chart</span></div>
+                    </div>
+                </div>
+
+                <!-- 3D Components -->
+                <div class="component-category">
+                    <h3 class="category-title"><i class="fas fa-dice-d6"></i> 3D Components</h3>
+                    <div class="component-grid" id="3d-components">
+                        <div class="component-item" draggable="true" data-type="3d-cube"><i class="fas fa-cube"></i><span>3D Cube</span></div>
+                        <div class="component-item" draggable="true" data-type="3d-sphere"><i class="fas fa-globe"></i><span>3D Sphere</span></div>
+                        <div class="component-item" draggable="true" data-type="3d-card"><i class="fas fa-credit-card"></i><span>3D Card</span></div>
+                        <div class="component-item" draggable="true" data-type="3d-text"><i class="fas fa-text-height"></i><span>3D Text</span></div>
+                        <div class="component-item" draggable="true" data-type="3d-bg"><i class="fas fa-star"></i><span>3D BG</span></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ──────── CENTER: CANVAS ──────── -->
+        <section id="canvas-area">
+            <div id="canvas-wrapper">
+                <div id="canvas" class="canvas-desktop">
+                    <div id="canvas-empty-state">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Drag components here</h3>
+                        <p>or use the prompt bar to generate a layout</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── RIGHT PANEL: PROPERTIES & PREVIEW ──────── -->
+        <aside id="panel-right">
+            <div class="panel-header">
+                <div class="panel-tabs">
+                    <button class="panel-tab active" data-tab="properties"><i class="fas fa-sliders-h"></i> Properties</button>
+                    <button class="panel-tab" data-tab="preview-tab"><i class="fas fa-eye"></i> Preview</button>
+                </div>
+            </div>
+
+            <!-- Properties Tab -->
+            <div class="panel-body tab-content active" id="properties-panel">
+                <div id="no-selection-msg">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <p>Select a component to edit its properties</p>
+                </div>
+                <div id="property-editor" class="hidden">
+                    <div class="prop-group">
+                        <label class="prop-label">Content</label>
+                        <textarea id="prop-content" rows="3" placeholder="Component text…"></textarea>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Link / URL</label>
+                        <input type="text" id="prop-link" placeholder="https://…">
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Font Size</label>
+                        <div class="prop-row">
+                            <input type="range" id="prop-fontsize" min="8" max="120" value="16">
+                            <span id="prop-fontsize-val">16px</span>
+                        </div>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Font Weight</label>
+                        <select id="prop-fontweight">
+                            <option value="300">Light</option>
+                            <option value="400" selected>Regular</option>
+                            <option value="500">Medium</option>
+                            <option value="600">Semibold</option>
+                            <option value="700">Bold</option>
+                            <option value="800">Extra Bold</option>
+                        </select>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Text Align</label>
+                        <div class="prop-btn-group">
+                            <button class="prop-align-btn" data-align="left"><i class="fas fa-align-left"></i></button>
+                            <button class="prop-align-btn" data-align="center"><i class="fas fa-align-center"></i></button>
+                            <button class="prop-align-btn" data-align="right"><i class="fas fa-align-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Text Color</label>
+                        <input type="color" id="prop-color" value="#ffffff">
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Background</label>
+                        <input type="color" id="prop-bgcolor" value="#1a1a2e">
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Padding</label>
+                        <div class="prop-row">
+                            <input type="range" id="prop-padding" min="0" max="100" value="16">
+                            <span id="prop-padding-val">16px</span>
+                        </div>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Margin</label>
+                        <div class="prop-row">
+                            <input type="range" id="prop-margin" min="0" max="100" value="0">
+                            <span id="prop-margin-val">0px</span>
+                        </div>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Border Radius</label>
+                        <div class="prop-row">
+                            <input type="range" id="prop-radius" min="0" max="50" value="0">
+                            <span id="prop-radius-val">0px</span>
+                        </div>
+                    </div>
+                    <div class="prop-group">
+                        <label class="prop-label">Animation</label>
+                        <select id="prop-animation">
+                            <option value="none">None</option>
+                            <option value="fade">Fade In</option>
+                            <option value="slide-up">Slide Up</option>
+                            <option value="slide-left">Slide Left</option>
+                            <option value="rotate">Rotate</option>
+                            <option value="bounce">Bounce</option>
+                            <option value="scale">Scale</option>
+                        </select>
+                    </div>
+                    <div class="prop-group prop-actions">
+                        <button id="btn-duplicate" class="prop-action-btn"><i class="fas fa-copy"></i> Duplicate</button>
+                        <button id="btn-delete" class="prop-action-btn danger"><i class="fas fa-trash"></i> Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Tab -->
+            <div class="panel-body tab-content" id="preview-panel">
+                <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin" title="Live Preview"></iframe>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- ═══════════════════ TEMPLATE MARKETPLACE MODAL ═══════════════════ -->
+    <div id="template-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2><i class="fas fa-store"></i> Template Marketplace</h2>
+                <button id="btn-close-templates" class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="template-grid" class="template-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ DEPLOY MODAL ═══════════════════ -->
+    <div id="deploy-modal" class="modal-overlay hidden">
+        <div class="modal-container modal-sm">
+            <div class="modal-header">
+                <h2><i class="fas fa-rocket"></i> Deploy Website</h2>
+                <button id="btn-close-deploy" class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="deploy-option">
+                    <h3><i class="fab fa-netlify"></i> Netlify Deploy</h3>
+                    <p>Deploy to Netlify for a free live URL.</p>
+                    <input type="text" id="netlify-token" placeholder="Paste your Netlify API token…" class="deploy-input">
+                    <input type="text" id="netlify-site-name" placeholder="Site name (optional)" class="deploy-input">
+                    <button id="btn-deploy-netlify" class="toolbar-btn deploy full-width"><i class="fas fa-rocket"></i> Deploy to Netlify</button>
+                </div>
+                <div class="deploy-divider"><span>or</span></div>
+                <div class="deploy-option">
+                    <h3><i class="fas fa-server"></i> Local Server</h3>
+                    <p>Start a local Express server to serve your site.</p>
+                    <button id="btn-deploy-local" class="toolbar-btn primary full-width"><i class="fas fa-play"></i> Start Local Server</button>
+                </div>
+                <div id="deploy-result" class="deploy-result hidden">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Your site is live at:</p>
+                    <a id="deploy-url" href="#" target="_blank"></a>
+                </div>
+                <div id="deploy-loading" class="deploy-loading hidden">
+                    <div class="spinner"></div>
+                    <p>Deploying…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ EXPORT MODAL ═══════════════════ -->
+    <div id="export-modal" class="modal-overlay hidden">
+        <div class="modal-container modal-sm">
+            <div class="modal-header">
+                <h2><i class="fas fa-download"></i> Export Code</h2>
+                <button id="btn-close-export" class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <button id="btn-export-html" class="export-btn"><i class="fab fa-html5"></i> index.html</button>
+                    <button id="btn-export-css" class="export-btn"><i class="fab fa-css3-alt"></i> style.css</button>
+                    <button id="btn-export-js" class="export-btn"><i class="fab fa-js-square"></i> script.js</button>
+                    <div class="export-divider"></div>
+                    <button id="btn-export-all" class="toolbar-btn success full-width"><i class="fas fa-file-archive"></i> Download All Files</button>
+                </div>
+                <div id="export-preview-section">
+                    <h3>Code Preview</h3>
+                    <pre id="export-code-preview"><code></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ FULL PREVIEW MODAL ═══════════════════ -->
+    <div id="fullpreview-modal" class="modal-overlay hidden">
+        <div class="fullpreview-container">
+            <div class="fullpreview-toolbar">
+                <div class="preview-modes">
+                    <button class="preview-mode-btn active" data-fullmode="desktop"><i class="fas fa-desktop"></i></button>
+                    <button class="preview-mode-btn" data-fullmode="tablet"><i class="fas fa-tablet-alt"></i></button>
+                    <button class="preview-mode-btn" data-fullmode="mobile"><i class="fas fa-mobile-alt"></i></button>
+                </div>
+                <button id="btn-close-fullpreview" class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="fullpreview-body">
+                <iframe id="fullpreview-frame" sandbox="allow-scripts allow-same-origin" title="Full Preview"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ TOAST CONTAINER ═══════════════════ -->
+    <div id="toast-container"></div>
+
+    <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+    <script src="components.js"></script>
+    <script src="three-components.js"></script>
+    <script src="templates.js"></script>
+    <script src="preview.js"></script>
+    <script src="export.js"></script>
+    <script src="deploy.js"></script>
+    <script src="builder.js"></script>
+</body>
+</html>
