@@ -15,6 +15,9 @@ const DEPLOY_DIR = path.join(__dirname, '_deployed');
 app.use(cors());
 app.use(express.json({ limit: '10mb' }));
 
+// Serve the builder UI (static files from project root)
+app.use(express.static(__dirname));
+
 // Serve deployed site
 app.use('/site', express.static(DEPLOY_DIR));
 

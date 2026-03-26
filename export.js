@@ -22,12 +22,13 @@ const Export = (() => {
             clone.style.boxShadow = '';
             clone.style.cursor = '';
 
-            const inner = clone.innerHTML;
+            // Use outerHTML to preserve data-3d and other attributes
+            const outer = clone.outerHTML;
 
-            if (inner.includes('data-3d') || inner.includes('data-threed')) has3D = true;
+            if (outer.includes('data-3d=') || outer.includes('data-threed=')) has3D = true;
 
             // Extract chart scripts
-            const scripts = inner.match(/<script>([\s\S]*?)<\/script>/gi) || [];
+            const scripts = outer.match(/<script>([\s\S]*?)<\/script>/gi) || [];
             scripts.forEach(s => {
                 if (s.includes('Chart')) {
                     chartScripts.push(s.replace(/<\/?script>/gi, ''));
@@ -36,7 +37,7 @@ const Export = (() => {
             });
 
             // Clean body part (remove inline scripts for separate file)
-            const cleanedBody = inner.replace(/<script>[\s\S]*?<\/script>/gi, '');
+            const cleanedBody = outer.replace(/<script>[\s\S]*?<\/script>/gi, '');
             bodyParts.push(cleanedBody);
         });
 
@@ -44,17 +45,18 @@ const Export = (() => {
     }
 
     /* ── Generate HTML ── */
-    function generateHTML(canvasEl, theme) {
+    function generateHTML(canvasEl, theme, projectName) {
         const { bodyParts, has3D, hasChart } = extractContent(canvasEl);
         const bgColor = theme === 'light' ? '#f5f5fa' : '#0f0f1a';
         const textColor = theme === 'light' ? '#1a1a2e' : '#e8e8f0';
+        const title = projectName || 'My Website – Built with Ease It';
 
         return `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website – Built with Ease It</title>
+    <title>${title}</title>
     <meta name="description" content="A modern website built with Ease It website builder.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -145,38 +147,55 @@ document.addEventListener('DOMContentLoaded', function() {
 `;
         }
 
-        // 3D initialization
+        // 3D initialization (with retry for async THREE loading)
         if (has3D) {
             js += `
     // Initialize 3D Components
-    document.querySelectorAll('[data-3d]').forEach(function(el) {
-        var container = el.querySelector('.three-canvas-wrapper') || el;
-        var type = el.dataset['3d'] || el.dataset.threeD;
-        if (!type || typeof THREE === 'undefined') return;
-        var w = container.clientWidth || 400, h = container.clientHeight || 300;
-        var scene = new THREE.Scene();
-        var camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 1000);
-        var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setSize(w, h);
-        renderer.setClearColor(0x0a0a15, 1);
-        container.innerHTML = '';
-        container.appendChild(renderer.domElement);
-        var mesh;
-        if (type === 'cube') mesh = new THREE.Mesh(new THREE.BoxGeometry(2,2,2), new THREE.MeshPhongMaterial({color:0x6c5ce7,specular:0xa855f7,shininess:80}));
-        else if (type === 'sphere') mesh = new THREE.Mesh(new THREE.SphereGeometry(1.5,32,32), new THREE.MeshPhongMaterial({color:0x00d68f}));
-        else if (type === 'card') mesh = new THREE.Mesh(new THREE.BoxGeometry(3,2,0.1), new THREE.MeshPhongMaterial({color:0x1e1e35}));
-        if (mesh) scene.add(mesh);
-        scene.add(new THREE.AmbientLight(0x404060, 0.6));
-        var dl = new THREE.DirectionalLight(0xffffff, 1);
-        dl.position.set(5, 5, 5);
-        scene.add(dl);
-        camera.position.z = 5;
-        (function animate() {
-            requestAnimationFrame(animate);
-            if (mesh) { mesh.rotation.x += 0.005; mesh.rotation.y += 0.01; }
-            renderer.render(scene, camera);
-        })();
-    });
+    function init3DComponents() {
+        if (typeof THREE === 'undefined') { setTimeout(init3DComponents, 100); return; }
+        document.querySelectorAll('[data-3d]').forEach(function(el) {
+            var container = el.querySelector('.three-canvas-wrapper') || el;
+            var type = el.getAttribute('data-3d');
+            if (!type) return;
+            var w = container.clientWidth || 400, h = container.clientHeight || 300;
+            var scene = new THREE.Scene();
+            var camera = new THREE.PerspectiveCamera(50, w / h, 0.1, 1000);
+            var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setClearColor(0x0a0a15, 1);
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+            var mesh;
+            if (type === 'cube') {
+                var geo = new THREE.BoxGeometry(2,2,2);
+                mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({color:0x6c5ce7,specular:0xa855f7,shininess:80}));
+                var wire = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({color:0xa855f7,transparent:true,opacity:0.4}));
+                mesh.add(wire);
+            }
+            else if (type === 'sphere') mesh = new THREE.Mesh(new THREE.SphereGeometry(1.5,32,32), new THREE.MeshPhongMaterial({color:0x00d68f}));
+            else if (type === 'card') mesh = new THREE.Mesh(new THREE.BoxGeometry(3,2,0.1), new THREE.MeshPhongMaterial({color:0x1e1e35}));
+            else if (type === 'text') mesh = new THREE.Mesh(new THREE.BoxGeometry(3,1,0.1), new THREE.MeshPhongMaterial({color:0x6c5ce7}));
+            else if (type === 'bg') {
+                var starGeo = new THREE.BufferGeometry();
+                var verts = []; for(var i=0;i<1000;i++){verts.push((Math.random()-0.5)*20,(Math.random()-0.5)*20,(Math.random()-0.5)*20);}
+                starGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts,3));
+                mesh = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xffffff,size:0.05,sizeAttenuation:true}));
+            }
+            if (mesh) scene.add(mesh);
+            scene.add(new THREE.AmbientLight(0x404060, 0.6));
+            var dl = new THREE.DirectionalLight(0xffffff, 1);
+            dl.position.set(5, 5, 5);
+            scene.add(dl);
+            camera.position.z = 5;
+            (function animate() {
+                requestAnimationFrame(animate);
+                if (mesh) { mesh.rotation.x += 0.005; mesh.rotation.y += 0.01; }
+                renderer.render(scene, camera);
+            })();
+        });
+    }
+    setTimeout(init3DComponents, 300);
 `;
         }
 
@@ -207,8 +226,8 @@ document.addEventListener('DOMContentLoaded', function() {
         URL.revokeObjectURL(url);
     }
 
-    function downloadHTML(canvasEl, theme) {
-        downloadFile(generateHTML(canvasEl, theme), 'index.html', 'text/html');
+    function downloadHTML(canvasEl, theme, projectName) {
+        downloadFile(generateHTML(canvasEl, theme, projectName), 'index.html', 'text/html');
     }
 
     function downloadCSS(theme) {
@@ -219,8 +238,8 @@ document.addEventListener('DOMContentLoaded', function() {
         downloadFile(generateJS(canvasEl), 'script.js', 'text/javascript');
     }
 
-    function downloadAll(canvasEl, theme) {
-        downloadHTML(canvasEl, theme);
+    function downloadAll(canvasEl, theme, projectName) {
+        downloadHTML(canvasEl, theme, projectName);
         setTimeout(() => downloadCSS(theme), 300);
         setTimeout(() => downloadJS(canvasEl), 600);
     }

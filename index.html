@@ -8,7 +8,7 @@
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -27,100 +27,189 @@
 </head>
 <body>
 
-    <!-- ═══════════════════ TOOLBAR ═══════════════════ -->
+    <!-- ═══════════════════ TOP TOOLBAR ═══════════════════ -->
     <header id="toolbar">
         <div class="toolbar-left">
             <div class="logo">
-                <i class="fas fa-layer-group logo-icon"></i>
+                <div class="logo-mark"><i class="fas fa-layer-group"></i></div>
                 <span class="logo-text">Ease<span class="logo-accent">It</span></span>
             </div>
             <div class="toolbar-divider"></div>
-            <button id="btn-undo" class="toolbar-btn" title="Undo (Ctrl+Z)"><i class="fas fa-undo"></i></button>
-            <button id="btn-redo" class="toolbar-btn" title="Redo (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+            <div class="project-name" contenteditable="true" spellcheck="false">Untitled Project</div>
             <div class="toolbar-divider"></div>
-            <button id="btn-templates" class="toolbar-btn" title="Templates"><i class="fas fa-th-large"></i> Templates</button>
+            <button id="btn-undo" class="toolbar-btn icon-only" title="Undo (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+            <button id="btn-redo" class="toolbar-btn icon-only" title="Redo (Ctrl+Y)"><i class="fas fa-redo"></i></button>
         </div>
 
         <div class="toolbar-center">
-            <!-- Prompt Input -->
-            <div id="prompt-bar">
-                <i class="fas fa-magic prompt-icon"></i>
-                <input type="text" id="prompt-input" placeholder="Describe your website… e.g. 'portfolio with navbar hero about contact dark theme'" autocomplete="off">
-                <button id="btn-generate" title="Generate"><i class="fas fa-bolt"></i></button>
-                <button id="btn-voice" title="Voice Command"><i class="fas fa-microphone"></i></button>
-            </div>
-        </div>
-
-        <div class="toolbar-right">
             <div class="preview-modes">
                 <button class="preview-mode-btn active" data-mode="desktop" title="Desktop"><i class="fas fa-desktop"></i></button>
                 <button class="preview-mode-btn" data-mode="tablet" title="Tablet"><i class="fas fa-tablet-alt"></i></button>
                 <button class="preview-mode-btn" data-mode="mobile" title="Mobile"><i class="fas fa-mobile-alt"></i></button>
             </div>
+        </div>
+
+        <div class="toolbar-right">
+            <button id="btn-theme-toggle" class="toolbar-btn icon-only" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+            <button id="btn-ai-chat" class="toolbar-btn ai-btn" title="AI Prompt Generator"><i class="fas fa-magic"></i> AI</button>
             <div class="toolbar-divider"></div>
-            <button id="btn-theme-toggle" class="toolbar-btn" title="Toggle Theme"><i class="fas fa-moon"></i></button>
-            <button id="btn-preview" class="toolbar-btn primary" title="Preview"><i class="fas fa-eye"></i> Preview</button>
-            <button id="btn-export" class="toolbar-btn success" title="Export Code"><i class="fas fa-download"></i> Export</button>
-            <button id="btn-deploy" class="toolbar-btn deploy" title="Deploy"><i class="fas fa-rocket"></i> Deploy</button>
+            <button id="btn-preview" class="toolbar-btn" title="Preview"><i class="fas fa-eye"></i> Preview</button>
+            <button id="btn-export" class="toolbar-btn" title="Export Code"><i class="fas fa-download"></i> Export</button>
+            <button id="btn-deploy" class="toolbar-btn primary" title="Deploy"><i class="fas fa-rocket"></i> Publish</button>
         </div>
     </header>
 
     <!-- ═══════════════════ MAIN LAYOUT ═══════════════════ -->
     <main id="app-main">
         
-        <!-- ──────── LEFT PANEL: COMPONENTS ──────── -->
+        <!-- ──────── ICON RAIL (far left) ──────── -->
+        <nav id="icon-rail">
+            <button class="rail-btn active" data-panel="panel-pages" title="Pages"><i class="fas fa-file-alt"></i><span>Pages</span></button>
+            <button class="rail-btn" data-panel="panel-layers" title="Layers"><i class="fas fa-layer-group"></i><span>Layers</span></button>
+            <button class="rail-btn" data-panel="panel-components" title="Components"><i class="fas fa-puzzle-piece"></i><span>Insert</span></button>
+            <button class="rail-btn" data-panel="panel-templates" title="Templates"><i class="fas fa-th-large"></i><span>Templates</span></button>
+            <button class="rail-btn" data-panel="panel-assets" title="Assets"><i class="fas fa-images"></i><span>Assets</span></button>
+            <div class="rail-spacer"></div>
+            <button class="rail-btn" id="btn-collapse-left" title="Toggle Panel"><i class="fas fa-sidebar fa-chevron-left"></i></button>
+        </nav>
+
+        <!-- ──────── LEFT SIDEBAR ──────── -->
         <aside id="panel-left">
-            <div class="panel-header">
-                <h2><i class="fas fa-puzzle-piece"></i> Components</h2>
-                <button id="btn-collapse-left" class="panel-toggle"><i class="fas fa-chevron-left"></i></button>
-            </div>
+            <!-- Resize Handle -->
+            <div class="resize-handle resize-handle-right" data-target="panel-left"></div>
 
-            <div class="panel-search">
-                <i class="fas fa-search"></i>
-                <input type="text" id="component-search" placeholder="Search components…">
-            </div>
-
-            <div class="panel-body" id="component-list">
-                <!-- Basic Components -->
-                <div class="component-category">
-                    <h3 class="category-title"><i class="fas fa-cube"></i> Basic</h3>
-                    <div class="component-grid" id="basic-components">
-                        <div class="component-item" draggable="true" data-type="text"><i class="fas fa-font"></i><span>Text</span></div>
-                        <div class="component-item" draggable="true" data-type="heading"><i class="fas fa-heading"></i><span>Heading</span></div>
-                        <div class="component-item" draggable="true" data-type="button"><i class="fas fa-square"></i><span>Button</span></div>
-                        <div class="component-item" draggable="true" data-type="image"><i class="fas fa-image"></i><span>Image</span></div>
-                        <div class="component-item" draggable="true" data-type="video"><i class="fas fa-video"></i><span>Video</span></div>
-                        <div class="component-item" draggable="true" data-type="section"><i class="fas fa-columns"></i><span>Section</span></div>
-                        <div class="component-item" draggable="true" data-type="navbar"><i class="fas fa-bars"></i><span>Navbar</span></div>
-                        <div class="component-item" draggable="true" data-type="card"><i class="fas fa-id-card"></i><span>Card</span></div>
-                        <div class="component-item" draggable="true" data-type="form"><i class="fas fa-envelope-open-text"></i><span>Form</span></div>
-                        <div class="component-item" draggable="true" data-type="footer"><i class="fas fa-shoe-prints"></i><span>Footer</span></div>
+            <!-- Pages Tab -->
+            <div class="sidebar-panel active" id="panel-pages">
+                <div class="sidebar-panel-header">
+                    <h3>Pages</h3>
+                    <button class="sidebar-action-btn" title="Add Page"><i class="fas fa-plus"></i></button>
+                </div>
+                <div class="sidebar-panel-body">
+                    <div class="page-item active">
+                        <i class="fas fa-file"></i>
+                        <span>Home</span>
                     </div>
                 </div>
+            </div>
 
-                <!-- Dynamic Components -->
-                <div class="component-category">
-                    <h3 class="category-title"><i class="fas fa-cogs"></i> Dynamic</h3>
-                    <div class="component-grid" id="dynamic-components">
-                        <div class="component-item" draggable="true" data-type="counter"><i class="fas fa-plus-circle"></i><span>Counter</span></div>
-                        <div class="component-item" draggable="true" data-type="modal"><i class="fas fa-window-restore"></i><span>Modal</span></div>
-                        <div class="component-item" draggable="true" data-type="accordion"><i class="fas fa-stream"></i><span>Accordion</span></div>
-                        <div class="component-item" draggable="true" data-type="tabs"><i class="fas fa-folder"></i><span>Tabs</span></div>
-                        <div class="component-item" draggable="true" data-type="carousel"><i class="fas fa-images"></i><span>Carousel</span></div>
-                        <div class="component-item" draggable="true" data-type="map"><i class="fas fa-map-marked-alt"></i><span>Map</span></div>
-                        <div class="component-item" draggable="true" data-type="chart"><i class="fas fa-chart-bar"></i><span>Chart</span></div>
+            <!-- Layers Tab -->
+            <div class="sidebar-panel" id="panel-layers">
+                <div class="sidebar-panel-header">
+                    <h3>Layers</h3>
+                    <div class="sidebar-header-actions">
+                        <button class="sidebar-action-btn" title="Search Layers"><i class="fas fa-search"></i></button>
                     </div>
                 </div>
+                <div class="sidebar-panel-body" id="layers-list">
+                    <div class="layer-empty">
+                        <i class="fas fa-layer-group"></i>
+                        <p>No layers yet</p>
+                    </div>
+                </div>
+            </div>
 
-                <!-- 3D Components -->
-                <div class="component-category">
-                    <h3 class="category-title"><i class="fas fa-dice-d6"></i> 3D Components</h3>
-                    <div class="component-grid" id="3d-components">
-                        <div class="component-item" draggable="true" data-type="3d-cube"><i class="fas fa-cube"></i><span>3D Cube</span></div>
-                        <div class="component-item" draggable="true" data-type="3d-sphere"><i class="fas fa-globe"></i><span>3D Sphere</span></div>
-                        <div class="component-item" draggable="true" data-type="3d-card"><i class="fas fa-credit-card"></i><span>3D Card</span></div>
-                        <div class="component-item" draggable="true" data-type="3d-text"><i class="fas fa-text-height"></i><span>3D Text</span></div>
-                        <div class="component-item" draggable="true" data-type="3d-bg"><i class="fas fa-star"></i><span>3D BG</span></div>
+            <!-- Components Tab -->
+            <div class="sidebar-panel" id="panel-components">
+                <div class="sidebar-panel-header">
+                    <h3>Insert</h3>
+                </div>
+                <div class="panel-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="component-search" placeholder="Search components…">
+                </div>
+                <div class="sidebar-panel-body scrollable" id="component-list">
+                    <!-- Basic Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-cube"></i> Basic</h3>
+                        <div class="component-grid" id="basic-components">
+                            <div class="component-item" draggable="true" data-type="text"><i class="fas fa-font"></i><span>Text</span></div>
+                            <div class="component-item" draggable="true" data-type="heading"><i class="fas fa-heading"></i><span>Heading</span></div>
+                            <div class="component-item" draggable="true" data-type="button"><i class="fas fa-square"></i><span>Button</span></div>
+                            <div class="component-item" draggable="true" data-type="image"><i class="fas fa-image"></i><span>Image</span></div>
+                            <div class="component-item" draggable="true" data-type="video"><i class="fas fa-video"></i><span>Video</span></div>
+                            <div class="component-item" draggable="true" data-type="section"><i class="fas fa-columns"></i><span>Section</span></div>
+                            <div class="component-item" draggable="true" data-type="navbar"><i class="fas fa-bars"></i><span>Navbar</span></div>
+                            <div class="component-item" draggable="true" data-type="card"><i class="fas fa-id-card"></i><span>Card</span></div>
+                            <div class="component-item" draggable="true" data-type="form"><i class="fas fa-envelope-open-text"></i><span>Form</span></div>
+                            <div class="component-item" draggable="true" data-type="footer"><i class="fas fa-shoe-prints"></i><span>Footer</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Layout Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-th-large"></i> Layout</h3>
+                        <div class="component-grid" id="layout-components">
+                            <div class="component-item" draggable="true" data-type="section"><i class="fas fa-grip-horizontal"></i><span>Container</span></div>
+                            <div class="component-item" draggable="true" data-type="section"><i class="fas fa-columns"></i><span>Grid</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Form Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-edit"></i> Forms</h3>
+                        <div class="component-grid" id="form-components">
+                            <div class="component-item" draggable="true" data-type="form"><i class="fas fa-keyboard"></i><span>Input</span></div>
+                            <div class="component-item" draggable="true" data-type="form"><i class="fas fa-check-square"></i><span>Checkbox</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Media Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-photo-video"></i> Media</h3>
+                        <div class="component-grid" id="media-components">
+                            <div class="component-item" draggable="true" data-type="image"><i class="fas fa-image"></i><span>Image</span></div>
+                            <div class="component-item" draggable="true" data-type="video"><i class="fas fa-video"></i><span>Video</span></div>
+                            <div class="component-item" draggable="true" data-type="carousel"><i class="fas fa-images"></i><span>Carousel</span></div>
+                            <div class="component-item" draggable="true" data-type="map"><i class="fas fa-map-marked-alt"></i><span>Map</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-cogs"></i> Dynamic</h3>
+                        <div class="component-grid" id="dynamic-components">
+                            <div class="component-item" draggable="true" data-type="counter"><i class="fas fa-plus-circle"></i><span>Counter</span></div>
+                            <div class="component-item" draggable="true" data-type="modal"><i class="fas fa-window-restore"></i><span>Modal</span></div>
+                            <div class="component-item" draggable="true" data-type="accordion"><i class="fas fa-stream"></i><span>Accordion</span></div>
+                            <div class="component-item" draggable="true" data-type="tabs"><i class="fas fa-folder"></i><span>Tabs</span></div>
+                            <div class="component-item" draggable="true" data-type="chart"><i class="fas fa-chart-bar"></i><span>Chart</span></div>
+                        </div>
+                    </div>
+
+                    <!-- 3D Components -->
+                    <div class="component-category">
+                        <h3 class="category-title"><i class="fas fa-dice-d6"></i> 3D Components</h3>
+                        <div class="component-grid" id="3d-components">
+                            <div class="component-item" draggable="true" data-type="3d-cube"><i class="fas fa-cube"></i><span>3D Cube</span></div>
+                            <div class="component-item" draggable="true" data-type="3d-sphere"><i class="fas fa-globe"></i><span>3D Sphere</span></div>
+                            <div class="component-item" draggable="true" data-type="3d-card"><i class="fas fa-credit-card"></i><span>3D Card</span></div>
+                            <div class="component-item" draggable="true" data-type="3d-text"><i class="fas fa-text-height"></i><span>3D Text</span></div>
+                            <div class="component-item" draggable="true" data-type="3d-bg"><i class="fas fa-star"></i><span>3D BG</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates Tab -->
+            <div class="sidebar-panel" id="panel-templates">
+                <div class="sidebar-panel-header">
+                    <h3>Templates</h3>
+                </div>
+                <div class="sidebar-panel-body scrollable" id="sidebar-template-grid">
+                    <!-- filled by JS -->
+                </div>
+            </div>
+
+            <!-- Assets Tab -->
+            <div class="sidebar-panel" id="panel-assets">
+                <div class="sidebar-panel-header">
+                    <h3>Assets</h3>
+                    <button class="sidebar-action-btn" title="Upload Asset"><i class="fas fa-upload"></i></button>
+                </div>
+                <div class="sidebar-panel-body">
+                    <div class="layer-empty">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag files here or click upload</p>
                     </div>
                 </div>
             </div>
@@ -133,17 +222,30 @@
                     <div id="canvas-empty-state">
                         <i class="fas fa-plus-circle"></i>
                         <h3>Drag components here</h3>
-                        <p>or use the prompt bar to generate a layout</p>
+                        <p>or use the AI prompt to generate a layout</p>
                     </div>
                 </div>
             </div>
+
+            <!-- Canvas Zoom Controls -->
+            <div id="zoom-controls">
+                <button id="btn-zoom-out" class="zoom-btn" title="Zoom Out"><i class="fas fa-minus"></i></button>
+                <span id="zoom-level">100%</span>
+                <button id="btn-zoom-in" class="zoom-btn" title="Zoom In"><i class="fas fa-plus"></i></button>
+                <div class="zoom-divider"></div>
+                <button id="btn-zoom-fit" class="zoom-btn" title="Fit to Screen"><i class="fas fa-expand"></i></button>
+                <button id="btn-grid-toggle" class="zoom-btn" title="Toggle Grid"><i class="fas fa-th"></i></button>
+            </div>
         </section>
 
-        <!-- ──────── RIGHT PANEL: PROPERTIES & PREVIEW ──────── -->
+        <!-- ──────── RIGHT PANEL: PROPERTIES ──────── -->
         <aside id="panel-right">
+            <!-- Resize Handle -->
+            <div class="resize-handle resize-handle-left" data-target="panel-right"></div>
+            
             <div class="panel-header">
                 <div class="panel-tabs">
-                    <button class="panel-tab active" data-tab="properties"><i class="fas fa-sliders-h"></i> Properties</button>
+                    <button class="panel-tab active" data-tab="properties"><i class="fas fa-sliders-h"></i> Design</button>
                     <button class="panel-tab" data-tab="preview-tab"><i class="fas fa-eye"></i> Preview</button>
                 </div>
             </div>
@@ -155,84 +257,148 @@
                     <p>Select a component to edit its properties</p>
                 </div>
                 <div id="property-editor" class="hidden">
-                    <div class="prop-group">
-                        <label class="prop-label">Content</label>
-                        <textarea id="prop-content" rows="3" placeholder="Component text…"></textarea>
-                    </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Link / URL</label>
-                        <input type="text" id="prop-link" placeholder="https://…">
-                    </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Font Size</label>
-                        <div class="prop-row">
-                            <input type="range" id="prop-fontsize" min="8" max="120" value="16">
-                            <span id="prop-fontsize-val">16px</span>
+                    <!-- Content Section -->
+                    <div class="prop-section">
+                        <div class="prop-section-header" data-collapse="content-props">
+                            <span>Content</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="prop-section-body" id="content-props">
+                            <div class="prop-group">
+                                <label class="prop-label">Text</label>
+                                <textarea id="prop-content" rows="3" placeholder="Component text…"></textarea>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Link / URL</label>
+                                <input type="text" id="prop-link" placeholder="https://…">
+                            </div>
+                            <div class="prop-group" id="prop-image-url-group" style="display:none">
+                                <label class="prop-label">Image URL</label>
+                                <input type="text" id="prop-image-url" placeholder="https://example.com/image.jpg">
+                            </div>
                         </div>
                     </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Font Weight</label>
-                        <select id="prop-fontweight">
-                            <option value="300">Light</option>
-                            <option value="400" selected>Regular</option>
-                            <option value="500">Medium</option>
-                            <option value="600">Semibold</option>
-                            <option value="700">Bold</option>
-                            <option value="800">Extra Bold</option>
-                        </select>
-                    </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Text Align</label>
-                        <div class="prop-btn-group">
-                            <button class="prop-align-btn" data-align="left"><i class="fas fa-align-left"></i></button>
-                            <button class="prop-align-btn" data-align="center"><i class="fas fa-align-center"></i></button>
-                            <button class="prop-align-btn" data-align="right"><i class="fas fa-align-right"></i></button>
+
+                    <!-- Typography Section -->
+                    <div class="prop-section">
+                        <div class="prop-section-header" data-collapse="typo-props">
+                            <span>Typography</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="prop-section-body" id="typo-props">
+                            <div class="prop-group">
+                                <label class="prop-label">Font Size</label>
+                                <div class="prop-row">
+                                    <input type="range" id="prop-fontsize" min="8" max="120" value="16">
+                                    <span id="prop-fontsize-val">16px</span>
+                                </div>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Font Weight</label>
+                                <select id="prop-fontweight">
+                                    <option value="300">Light</option>
+                                    <option value="400" selected>Regular</option>
+                                    <option value="500">Medium</option>
+                                    <option value="600">Semibold</option>
+                                    <option value="700">Bold</option>
+                                    <option value="800">Extra Bold</option>
+                                </select>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Text Align</label>
+                                <div class="prop-btn-group">
+                                    <button class="prop-align-btn" data-align="left"><i class="fas fa-align-left"></i></button>
+                                    <button class="prop-align-btn" data-align="center"><i class="fas fa-align-center"></i></button>
+                                    <button class="prop-align-btn" data-align="right"><i class="fas fa-align-right"></i></button>
+                                    <button class="prop-align-btn" data-align="justify"><i class="fas fa-align-justify"></i></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Text Color</label>
-                        <input type="color" id="prop-color" value="#ffffff">
-                    </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Background</label>
-                        <input type="color" id="prop-bgcolor" value="#1a1a2e">
-                    </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Padding</label>
-                        <div class="prop-row">
-                            <input type="range" id="prop-padding" min="0" max="100" value="16">
-                            <span id="prop-padding-val">16px</span>
+
+                    <!-- Style Section -->
+                    <div class="prop-section">
+                        <div class="prop-section-header" data-collapse="style-props">
+                            <span>Fill & Color</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="prop-section-body" id="style-props">
+                            <div class="prop-group">
+                                <label class="prop-label">Text Color</label>
+                                <div class="color-input-row">
+                                    <input type="color" id="prop-color" value="#ffffff">
+                                    <span class="color-hex">#FFFFFF</span>
+                                </div>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Background</label>
+                                <div class="color-input-row">
+                                    <input type="color" id="prop-bgcolor" value="#1a1a2e">
+                                    <span class="color-hex">#1A1A2E</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Margin</label>
-                        <div class="prop-row">
-                            <input type="range" id="prop-margin" min="0" max="100" value="0">
-                            <span id="prop-margin-val">0px</span>
+
+                    <!-- Spacing Section -->
+                    <div class="prop-section">
+                        <div class="prop-section-header" data-collapse="spacing-props">
+                            <span>Spacing</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="prop-section-body" id="spacing-props">
+                            <div class="prop-group">
+                                <label class="prop-label">Padding</label>
+                                <div class="prop-row">
+                                    <input type="range" id="prop-padding" min="0" max="100" value="16">
+                                    <span id="prop-padding-val">16px</span>
+                                </div>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Margin</label>
+                                <div class="prop-row">
+                                    <input type="range" id="prop-margin" min="0" max="100" value="0">
+                                    <span id="prop-margin-val">0px</span>
+                                </div>
+                            </div>
+                            <div class="prop-group">
+                                <label class="prop-label">Border Radius</label>
+                                <div class="prop-row">
+                                    <input type="range" id="prop-radius" min="0" max="50" value="0">
+                                    <span id="prop-radius-val">0px</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Border Radius</label>
-                        <div class="prop-row">
-                            <input type="range" id="prop-radius" min="0" max="50" value="0">
-                            <span id="prop-radius-val">0px</span>
+
+                    <!-- Animation Section -->
+                    <div class="prop-section">
+                        <div class="prop-section-header" data-collapse="anim-props">
+                            <span>Animation</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="prop-section-body" id="anim-props">
+                            <div class="prop-group">
+                                <label class="prop-label">Animation</label>
+                                <select id="prop-animation">
+                                    <option value="none">None</option>
+                                    <option value="fade">Fade In</option>
+                                    <option value="slide-up">Slide Up</option>
+                                    <option value="slide-left">Slide Left</option>
+                                    <option value="rotate">Rotate</option>
+                                    <option value="bounce">Bounce</option>
+                                    <option value="scale">Scale</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-                    <div class="prop-group">
-                        <label class="prop-label">Animation</label>
-                        <select id="prop-animation">
-                            <option value="none">None</option>
-                            <option value="fade">Fade In</option>
-                            <option value="slide-up">Slide Up</option>
-                            <option value="slide-left">Slide Left</option>
-                            <option value="rotate">Rotate</option>
-                            <option value="bounce">Bounce</option>
-                            <option value="scale">Scale</option>
-                        </select>
-                    </div>
-                    <div class="prop-group prop-actions">
-                        <button id="btn-duplicate" class="prop-action-btn"><i class="fas fa-copy"></i> Duplicate</button>
-                        <button id="btn-delete" class="prop-action-btn danger"><i class="fas fa-trash"></i> Delete</button>
+
+                    <!-- Actions -->
+                    <div class="prop-section">
+                        <div class="prop-actions">
+                            <button id="btn-duplicate" class="prop-action-btn"><i class="fas fa-copy"></i> Duplicate</button>
+                            <button id="btn-delete" class="prop-action-btn danger"><i class="fas fa-trash"></i> Delete</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -244,6 +410,103 @@
         </aside>
 
     </main>
+
+    <!-- ═══════════════════ BOTTOM TOOLBAR ═══════════════════ -->
+    <div id="bottom-toolbar">
+        <button class="btool-btn active" data-tool="select" title="Select (V)"><i class="fas fa-mouse-pointer"></i></button>
+        <button class="btool-btn" data-tool="move" title="Move (H)"><i class="fas fa-hand-paper"></i></button>
+        <div class="btool-divider"></div>
+        <button class="btool-btn" data-tool="text" title="Add Text (T)"><i class="fas fa-font"></i></button>
+        <button class="btool-btn" data-tool="image" title="Add Image"><i class="fas fa-image"></i></button>
+        <button class="btool-btn" data-tool="section" title="Add Section"><i class="fas fa-columns"></i></button>
+        <button class="btool-btn" data-tool="component" title="Add Component"><i class="fas fa-puzzle-piece"></i></button>
+        <div class="btool-divider"></div>
+        <button class="btool-btn" data-tool="3d" title="Add 3D"><i class="fas fa-dice-d6"></i></button>
+        <button class="btool-btn" data-tool="animation" title="Animation"><i class="fas fa-magic"></i></button>
+        <div class="btool-divider"></div>
+        <button class="btool-btn" id="btn-overlap-toggle" data-tool="overlap" title="Overlap Mode"><i class="fas fa-object-ungroup"></i></button>
+        <div class="btool-divider"></div>
+        <button class="btool-btn" data-tool="code" title="Code View"><i class="fas fa-code"></i></button>
+    </div>
+
+    <!-- ═══════════════════ CONTEXT MENU ═══════════════════ -->
+    <div id="context-menu" class="hidden">
+        <button class="ctx-item" data-action="duplicate"><i class="fas fa-copy"></i> Duplicate<span class="ctx-shortcut">Ctrl+D</span></button>
+        <button class="ctx-item" data-action="delete"><i class="fas fa-trash"></i> Delete<span class="ctx-shortcut">Del</span></button>
+        <div class="ctx-divider"></div>
+        <button class="ctx-item" data-action="move-up"><i class="fas fa-arrow-up"></i> Move Up</button>
+        <button class="ctx-item" data-action="move-down"><i class="fas fa-arrow-down"></i> Move Down</button>
+        <div class="ctx-divider"></div>
+        <button class="ctx-item" data-action="copy-style"><i class="fas fa-paint-brush"></i> Copy Style</button>
+        <button class="ctx-item" data-action="paste-style"><i class="fas fa-paste"></i> Paste Style</button>
+    </div>
+
+    <!-- ═══════════════════ AI CHAT OVERLAY ═══════════════════ -->
+    <div id="ai-chat-overlay" class="hidden">
+        <div class="ai-chat-container">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Website Generator</span>
+                </div>
+                <div class="ai-chat-header-actions">
+                    <button id="btn-ai-settings" class="ai-chat-close" title="API Key Settings"><i class="fas fa-cog"></i></button>
+                    <button id="btn-close-ai" class="ai-chat-close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div class="ai-chat-body" id="ai-chat-body">
+                <div class="ai-chat-messages" id="ai-chat-messages">
+                    <div class="ai-chat-welcome">
+                        <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                        <p>Describe the website you want to build. I'll generate the layout for you.</p>
+                        <div class="ai-quick-prompts">
+                            <button class="ai-quick-btn" data-prompt="Create a hospital website with doctors, services and appointments">🏥 Hospital</button>
+                            <button class="ai-quick-btn" data-prompt="Build a modern developer portfolio with projects and skills">🎨 Portfolio</button>
+                            <button class="ai-quick-btn" data-prompt="Create an Italian restaurant website with menu and reservations">🍽️ Restaurant</button>
+                            <button class="ai-quick-btn" data-prompt="Build an e-commerce store for electronics with product listings">🛒 E-Commerce</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="ai-feedback-bar" class="ai-feedback-bar hidden">
+                <span>Rate this layout:</span>
+                <button id="btn-feedback-good" class="ai-feedback-btn" title="Good layout">👍</button>
+                <button id="btn-feedback-bad" class="ai-feedback-btn" title="Bad layout">👎</button>
+                <button id="btn-show-memory" class="ai-feedback-btn" title="View learned features">🧠</button>
+            </div>
+            <div class="ai-chat-input-area">
+                <div class="ai-input-wrapper">
+                    <input type="text" id="prompt-input" placeholder="Create a modern portfolio with dark theme…" autocomplete="off">
+                    <button id="btn-generate" title="Generate"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <button id="btn-voice" class="ai-voice-btn" title="Voice Command"><i class="fas fa-microphone"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ API KEY MODAL ═══════════════════ -->
+    <div id="apikey-modal" class="modal-overlay hidden">
+        <div class="modal-container modal-sm">
+            <div class="modal-header">
+                <h2><i class="fas fa-key"></i> OpenRouter API Key</h2>
+                <button id="btn-close-apikey" class="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="apikey-info">
+                    <p style="font-size:13px;opacity:0.7;line-height:1.6;margin-bottom:16px;">Enter your OpenRouter API key to enable AI-powered website generation. Get a free key at <a href="https://openrouter.ai/keys" target="_blank" style="color:var(--accent-primary);">openrouter.ai/keys</a></p>
+                    <div class="prop-group">
+                        <label class="prop-label">API Key</label>
+                        <input type="password" id="apikey-input" placeholder="sk-or-v1-..." class="deploy-input" style="width:100%;">
+                    </div>
+                    <div style="display:flex;gap:8px;margin-top:16px;">
+                        <button id="btn-save-apikey" class="toolbar-btn primary" style="flex:1;"><i class="fas fa-save"></i> Save Key</button>
+                        <button id="btn-clear-apikey" class="toolbar-btn" style="flex:1;"><i class="fas fa-trash"></i> Clear Key</button>
+                    </div>
+                    <div id="apikey-status" style="margin-top:12px;font-size:12px;text-align:center;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ═══════════════════ TEMPLATE MARKETPLACE MODAL ═══════════════════ -->
     <div id="template-modal" class="modal-overlay hidden">
@@ -262,7 +525,7 @@
     <div id="deploy-modal" class="modal-overlay hidden">
         <div class="modal-container modal-sm">
             <div class="modal-header">
-                <h2><i class="fas fa-rocket"></i> Deploy Website</h2>
+                <h2><i class="fas fa-rocket"></i> Publish Website</h2>
                 <button id="btn-close-deploy" class="modal-close"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
@@ -271,13 +534,13 @@
                     <p>Deploy to Netlify for a free live URL.</p>
                     <input type="text" id="netlify-token" placeholder="Paste your Netlify API token…" class="deploy-input">
                     <input type="text" id="netlify-site-name" placeholder="Site name (optional)" class="deploy-input">
-                    <button id="btn-deploy-netlify" class="toolbar-btn deploy full-width"><i class="fas fa-rocket"></i> Deploy to Netlify</button>
+                    <button id="btn-deploy-netlify" class="toolbar-btn primary full-width"><i class="fas fa-rocket"></i> Deploy to Netlify</button>
                 </div>
                 <div class="deploy-divider"><span>or</span></div>
                 <div class="deploy-option">
                     <h3><i class="fas fa-server"></i> Local Server</h3>
                     <p>Start a local Express server to serve your site.</p>
-                    <button id="btn-deploy-local" class="toolbar-btn primary full-width"><i class="fas fa-play"></i> Start Local Server</button>
+                    <button id="btn-deploy-local" class="toolbar-btn full-width"><i class="fas fa-play"></i> Start Local Server</button>
                 </div>
                 <div id="deploy-result" class="deploy-result hidden">
                     <i class="fas fa-check-circle"></i>
@@ -286,7 +549,7 @@
                 </div>
                 <div id="deploy-loading" class="deploy-loading hidden">
                     <div class="spinner"></div>
-                    <p>Deploying…</p>
+                    <p>Publishing…</p>
                 </div>
             </div>
         </div>
@@ -305,7 +568,7 @@
                     <button id="btn-export-css" class="export-btn"><i class="fab fa-css3-alt"></i> style.css</button>
                     <button id="btn-export-js" class="export-btn"><i class="fab fa-js-square"></i> script.js</button>
                     <div class="export-divider"></div>
-                    <button id="btn-export-all" class="toolbar-btn success full-width"><i class="fas fa-file-archive"></i> Download All Files</button>
+                    <button id="btn-export-all" class="toolbar-btn primary full-width"><i class="fas fa-file-archive"></i> Download All Files</button>
                 </div>
                 <div id="export-preview-section">
                     <h3>Code Preview</h3>
@@ -335,6 +598,9 @@
     <!-- ═══════════════════ TOAST CONTAINER ═══════════════════ -->
     <div id="toast-container"></div>
 
+    <!-- Hidden file input for asset uploads -->
+    <input type="file" id="asset-file-input" accept="image/*,video/*" multiple style="display:none">
+
     <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
     <script src="components.js"></script>
     <script src="three-components.js"></script>
@@ -342,6 +608,14 @@
     <script src="preview.js"></script>
     <script src="export.js"></script>
     <script src="deploy.js"></script>
+    <!-- AI Engine Modules -->
+    <script src="config.js"></script>
+    <script src="llm-client.js"></script>
+    <script src="domain-detector.js"></script>
+    <script src="prompt-builder.js"></script>
+    <script src="section-mapper.js"></script>
+    <script src="ai-engine.js"></script>
+    <script src="reinforcement.js"></script>
     <script src="builder.js"></script>
 </body>
 </html>

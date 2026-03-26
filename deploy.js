@@ -74,16 +74,31 @@ const Deploy = (() => {
         const requiredFiles = deploy.required || [];
 
         // Upload required files
+        // Netlify requires uploading by file path, not SHA
+        // Build a reverse map: sha -> [paths]
+        const shaToPath = {};
+        for (const [path, sha] of Object.entries(fileDigests)) {
+            if (!shaToPath[sha]) shaToPath[sha] = [];
+            shaToPath[sha].push(path);
+        }
+
         for (const sha of requiredFiles) {
-            if (fileContents[sha]) {
-                await fetch(`https://api.netlify.com/api/v1/deploys/${deploy.id}/files/${sha}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/octet-stream'
-                    },
-                    body: fileContents[sha]
-                });
+            const paths = shaToPath[sha] || [];
+            for (const filePath of paths) {
+                const content = fileContents[sha];
+                if (content) {
+                    const uploadResp = await fetch(`https://api.netlify.com/api/v1/deploys/${deploy.id}/files${filePath}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/octet-stream'
+                        },
+                        body: content
+                    });
+                    if (!uploadResp.ok) {
+                        console.warn(`Failed to upload ${filePath}: ${uploadResp.status}`);
+                    }
+                }
             }
         }
 
@@ -109,9 +124,9 @@ const Deploy = (() => {
     }
 
     /* ── Generate files object ── */
-    function generateFiles(canvasEl, theme) {
+    function generateFiles(canvasEl, theme, projectName) {
         return {
-            'index.html': Export.generateHTML(canvasEl, theme),
+            'index.html': Export.generateHTML(canvasEl, theme, projectName),
             'style.css': Export.generateCSS(theme),
             'script.js': Export.generateJS(canvasEl)
         };

@@ -56,7 +56,7 @@ const ComponentRegistry = (() => {
             const src = opts.src || 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80';
             return wrap(id, 'image',
                 `<div data-id="${id}" style="padding:8px;">
-                    <img src="${src}" alt="${opts.alt || 'Image'}" style="width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;">
+                    <img src="${src}" alt="${opts.alt || 'Image'}" crossOrigin="anonymous" style="width:100%;height:auto;border-radius:12px;display:block;object-fit:cover;" onerror="this.alt='Image not found'">
                 </div>`,
                 { padding: '8px' }
             );
@@ -248,11 +248,15 @@ const ComponentRegistry = (() => {
 
         map(opts = {}) {
             const id = uid();
-            const src = opts.src || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019112756792!2d-122.41941508468204!3d37.77492977975892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0xb10ed6d9b5050fa5!2sSan+Francisco%2C+CA!5e0!3m2!1sen!2sus!4v1510000000000';
+            const mapId = `map-${id}`;
+            const defaultSrc = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019112756792!2d-122.41941508468204!3d37.77492977975892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0xb10ed6d9b5050fa5!2sSan+Francisco%2C+CA!5e0!3m2!1sen!2sus!4v1510000000000';
             return wrap(id, 'map',
                 `<div data-id="${id}" style="padding:16px;">
+                    <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;">
+                        <button onclick="(function(btn){if(!navigator.geolocation){alert('Geolocation not supported');return;}btn.textContent='Locating...';navigator.geolocation.getCurrentPosition(function(pos){var lat=pos.coords.latitude,lng=pos.coords.longitude;var iframe=btn.closest('[data-id]').querySelector('iframe');iframe.src='https://www.google.com/maps?q='+lat+','+lng+'&output=embed';btn.textContent='Located!';},function(){btn.textContent='Location denied';},{enableHighAccuracy:true,timeout:10000});})(this)" style="padding:8px 16px;background:linear-gradient(135deg,#6c5ce7,#a855f7);color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit;">&#x1F4CD; Use My Location</button>
+                    </div>
                     <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
-                        <iframe src="${src}" style="width:100%;height:300px;border:none;" allowfullscreen loading="lazy"></iframe>
+                        <iframe id="${mapId}" src="${opts.src || defaultSrc}" style="width:100%;height:300px;border:none;" allowfullscreen loading="lazy"></iframe>
                     </div>
                 </div>`,
                 { padding: '16px' }

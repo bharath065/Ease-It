@@ -216,12 +216,12 @@ const Templates = (() => {
 
         // Detect template
         const templateMap = {
-            portfolio: ['portfolio', 'personal', 'cv', 'resume'],
-            ecommerce: ['ecommerce', 'e-commerce', 'shop', 'store', 'product'],
-            blog: ['blog', 'article', 'news', 'journal'],
+            portfolio: ['portfolio', 'personal', 'cv', 'resume', 'photographer', 'artist', 'freelancer', 'developer site'],
+            ecommerce: ['ecommerce', 'e-commerce', 'shop', 'store', 'product', 'buy', 'sell', 'marketplace', 'retail', 'fashion', 'electronics', 'clothing'],
+            blog: ['blog', 'article', 'news', 'journal', 'magazine'],
             resume: ['resume', 'cv', 'curriculum'],
-            landing: ['landing', 'launch', 'startup', 'saas'],
-            dashboard: ['dashboard', 'analytics', 'admin', 'panel', 'stats']
+            landing: ['landing', 'launch', 'startup', 'saas', 'app', 'company', 'corporate', 'business', 'agency', 'consulting', 'education', 'school', 'university', 'course', 'academy', 'hospital', 'clinic', 'medical', 'healthcare', 'doctor', 'dental', 'restaurant', 'food', 'cafe', 'bistro', 'dining', 'menu', 'bakery'],
+            dashboard: ['dashboard', 'analytics', 'admin', 'panel', 'stats', 'crm', 'metrics']
         };
 
         for (const [key, words] of Object.entries(templateMap)) {
